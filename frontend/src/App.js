@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Marquee from 'react-fast-marquee';
 import { 
@@ -9,6 +10,9 @@ import {
   Waves, Hand, Menu, X, Check, Star, ArrowRight,
   ChevronRight, Phone, Mail, MapPin
 } from 'lucide-react';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import SpecialtyPage from './pages/SpecialtyPage';
 import "@/App.css";
 
 // Color palette for specialty icons
@@ -36,27 +40,27 @@ const stats = [
 
 const specialties = {
   salud: [
-    { name: "Dental", desc: "Odontograma, periodontograma y radiografías digitales.", icon: Smile, color: iconColors.blue },
-    { name: "Medicina General", desc: "Consulta con CIE-10, vitales y prescripciones.", icon: Stethoscope, color: iconColors.teal },
-    { name: "Nutrición", desc: "Planes alimenticios, IMC y seguimiento de peso.", icon: Salad, color: iconColors.green },
-    { name: "Psicología", desc: "Notas SOAP/BIRP, escalas PHQ-9 y plan terapéutico.", icon: Brain, color: iconColors.purple },
-    { name: "Dermatología", desc: "Registro fotográfico de lesiones y tratamientos.", icon: Sun, color: iconColors.amber },
-    { name: "Fisioterapia", desc: "Ejercicios personalizados, ROM y evolución.", icon: Activity, color: iconColors.lime },
-    { name: "Podología", desc: "Evaluación podológica, ortesis y pie diabético.", icon: Dumbbell, color: iconColors.rose }
+    { name: "Dental", slug: "dental", desc: "Odontograma, periodontograma y radiografías digitales.", icon: Smile, color: iconColors.blue },
+    { name: "Medicina General", slug: "medicina-general", desc: "Consulta con CIE-10, vitales y prescripciones.", icon: Stethoscope, color: iconColors.teal },
+    { name: "Nutrición", slug: "nutricion", desc: "Planes alimenticios, IMC y seguimiento de peso.", icon: Salad, color: iconColors.green },
+    { name: "Psicología", slug: "psicologia", desc: "Notas SOAP/BIRP, escalas PHQ-9 y plan terapéutico.", icon: Brain, color: iconColors.purple },
+    { name: "Dermatología", slug: "dermatologia", desc: "Registro fotográfico de lesiones y tratamientos.", icon: Sun, color: iconColors.amber },
+    { name: "Fisioterapia", slug: "fisioterapia", desc: "Ejercicios personalizados, ROM y evolución.", icon: Activity, color: iconColors.lime },
+    { name: "Podología", slug: "podologia", desc: "Evaluación podológica, ortesis y pie diabético.", icon: Dumbbell, color: iconColors.rose }
   ],
   estetica: [
-    { name: "Medicina Estética", desc: "Botox, fillers, PRP y protocolos faciales.", icon: Sparkles, color: iconColors.pink },
-    { name: "Clínicas Capilares", desc: "Trasplante capilar, PRP y seguimiento folicular.", icon: Scissors, color: iconColors.violet }
+    { name: "Medicina Estética", slug: "medicina-estetica", desc: "Botox, fillers, PRP y protocolos faciales.", icon: Sparkles, color: iconColors.pink },
+    { name: "Clínicas Capilares", slug: "clinicas-capilares", desc: "Trasplante capilar, PRP y seguimiento folicular.", icon: Scissors, color: iconColors.violet }
   ],
   belleza: [
-    { name: "Centros de Estética", desc: "Faciales, corporales y aparatología avanzada.", icon: Flower2, color: iconColors.rose },
-    { name: "Cejas y Pestañas", desc: "Microblading, extensiones y diseño personalizado.", icon: Sparkles, color: iconColors.cyan },
-    { name: "Masajes", desc: "Terapéuticos, deportivos y relajantes.", icon: Hand, color: iconColors.amber },
-    { name: "Depilación Láser", desc: "Control por zona, sesiones y fototipos.", icon: Zap, color: iconColors.orange },
-    { name: "Peluquerías", desc: "Colorimetría, fórmulas y agenda por servicio.", icon: Scissors, color: iconColors.indigo },
-    { name: "Medicina Alternativa", desc: "Acupuntura, herbolaria y terapias holísticas.", icon: Leaf, color: iconColors.green },
-    { name: "Uñas", desc: "Manicura, pedicura, gel, acrílico y nail art.", icon: Palette, color: iconColors.pink },
-    { name: "Spas", desc: "Circuitos de agua, envolturas y paquetes relax.", icon: Waves, color: iconColors.teal }
+    { name: "Centros de Estética", slug: "centros-estetica", desc: "Faciales, corporales y aparatología avanzada.", icon: Flower2, color: iconColors.rose },
+    { name: "Cejas y Pestañas", slug: "cejas-pestanas", desc: "Microblading, extensiones y diseño personalizado.", icon: Sparkles, color: iconColors.cyan },
+    { name: "Masajes", slug: "masajes", desc: "Terapéuticos, deportivos y relajantes.", icon: Hand, color: iconColors.amber },
+    { name: "Depilación Láser", slug: "depilacion-laser", desc: "Control por zona, sesiones y fototipos.", icon: Zap, color: iconColors.orange },
+    { name: "Peluquerías", slug: "peluquerias", desc: "Colorimetría, fórmulas y agenda por servicio.", icon: Scissors, color: iconColors.indigo },
+    { name: "Medicina Alternativa", slug: "medicina-alternativa", desc: "Acupuntura, herbolaria y terapias holísticas.", icon: Leaf, color: iconColors.green },
+    { name: "Uñas", slug: "unas", desc: "Manicura, pedicura, gel, acrílico y nail art.", icon: Palette, color: iconColors.pink },
+    { name: "Spas", slug: "spas", desc: "Circuitos de agua, envolturas y paquetes relax.", icon: Waves, color: iconColors.teal }
   ]
 };
 
@@ -151,14 +155,14 @@ const Header = () => {
           </nav>
           
           <div className="hidden md:flex items-center gap-4">
-            <a href="/login" className="text-slate-400 hover:text-white transition-colors font-medium" data-testid="login-link">Iniciar sesión</a>
-            <a 
-              href="/register" 
+            <Link to="/login" className="text-slate-400 hover:text-white transition-colors font-medium" data-testid="login-link">Iniciar sesión</Link>
+            <Link 
+              to="/register" 
               className="btn-purple text-white px-6 py-3 rounded-full font-semibold"
               data-testid="cta-header"
             >
               Comenzar gratis
-            </a>
+            </Link>
           </div>
           
           <button 
@@ -187,7 +191,7 @@ const Header = () => {
               <a href="#testimonios" className="text-slate-400 hover:text-white font-medium py-2" onClick={() => setMobileOpen(false)}>Contacto</a>
               <hr className="border-[rgba(99,102,241,0.1)]" />
               <a href="/login" className="text-slate-400 font-medium py-2">Iniciar sesión</a>
-              <a href="/register" className="btn-purple text-white px-6 py-3 rounded-full font-semibold text-center">Comenzar gratis</a>
+              <Link to="/register" className="btn-purple text-white px-6 py-3 rounded-full font-semibold text-center">Comenzar gratis</Link>
             </nav>
           </motion.div>
         )}
@@ -407,14 +411,15 @@ const Specialties = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
-              className="card-dark p-6 group cursor-pointer"
               data-testid={`specialty-card-${i}`}
             >
-              <div className={`w-12 h-12 ${spec.color.bg} rounded-xl flex items-center justify-center mb-4`}>
-                <spec.icon className={`w-6 h-6 ${spec.color.text}`} />
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2" style={{ fontFamily: 'Outfit' }}>{spec.name}</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">{spec.desc}</p>
+              <Link to={`/${spec.slug}`} className="card-dark p-6 group cursor-pointer block h-full">
+                <div className={`w-12 h-12 ${spec.color.bg} rounded-xl flex items-center justify-center mb-4`}>
+                  <spec.icon className={`w-6 h-6 ${spec.color.text}`} />
+                </div>
+                <h3 className="text-lg font-semibold text-white mb-2" style={{ fontFamily: 'Outfit' }}>{spec.name}</h3>
+                <p className="text-sm text-slate-500 leading-relaxed">{spec.desc}</p>
+              </Link>
             </motion.div>
           ))}
         </motion.div>
@@ -822,23 +827,34 @@ const Footer = () => (
   </footer>
 );
 
+const HomePage = () => (
+  <div className="App min-h-screen bg-[#0B0F1E]">
+    <Header />
+    <main>
+      <Hero />
+      <LogosCarousel />
+      <Specialties />
+      <Features />
+      <WhatsAppSection />
+      <Steps />
+      <Pricing />
+      <Testimonials />
+      <FinalCTA />
+    </main>
+    <Footer />
+  </div>
+);
+
 function App() {
   return (
-    <div className="App min-h-screen bg-[#0B0F1E]">
-      <Header />
-      <main>
-        <Hero />
-        <LogosCarousel />
-        <Specialties />
-        <Features />
-        <WhatsAppSection />
-        <Steps />
-        <Pricing />
-        <Testimonials />
-        <FinalCTA />
-      </main>
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/:slug" element={<SpecialtyPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
