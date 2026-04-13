@@ -1,131 +1,194 @@
-/* MediFlow Landing Page Styles */
+/* MediFlow Dark Theme Styles */
 
-/* Hero background glow */
-.hero-glow {
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(5, 150, 105, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
+/* Hero mesh gradient background */
+.hero-mesh {
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 80%, rgba(20, 184, 166, 0.06) 0%, transparent 40%),
+    #0B0F1E;
 }
 
-/* Specialty tabs custom styles */
-.specialty-tab {
-  transition: all 0.3s ease;
+/* Section alternate background */
+.section-alt {
+  background: 
+    radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.04) 0%, transparent 60%),
+    #0E1229;
 }
 
-.specialty-tab:hover {
-  transform: translateY(-2px);
-}
-
-.specialty-tab.active {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
-  color: white;
-  box-shadow: 0 8px 30px rgba(5, 150, 105, 0.3);
-}
-
-/* Pricing card highlight */
-.pricing-highlight {
-  position: relative;
-  background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
-  transform: scale(1.05);
-  z-index: 10;
-}
-
-.pricing-highlight::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: linear-gradient(135deg, #059669, #06B6D4);
-  border-radius: 1.6rem;
-  z-index: -1;
-}
-
-/* Bento grid items */
-.bento-item {
+/* Card styles */
+.card-dark {
+  background: #111631;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 1.25rem;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.bento-item:hover {
+.card-dark:hover {
+  border-color: rgba(99, 102, 241, 0.25);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(124, 58, 237, 0.05);
 }
 
-/* WhatsApp section pattern */
-.whatsapp-pattern {
-  background-image: 
-    radial-gradient(circle at 20% 30%, rgba(5, 150, 105, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
-}
-
-/* Testimonial cards */
-.testimonial-card {
+/* Specialty tab styles */
+.spec-tab {
   transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.testimonial-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+.spec-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #7C3AED, #6366F1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
 }
 
-/* Step cards */
-.step-card {
+.spec-tab.active::before {
+  opacity: 1;
+}
+
+.spec-tab.active {
+  color: white;
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.35);
+}
+
+.spec-tab > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pricing highlighted card */
+.pricing-glow {
   position: relative;
 }
 
-.step-card::before {
+.pricing-glow::before {
   content: '';
   position: absolute;
-  top: 50%;
-  right: -60px;
-  width: 60px;
-  height: 2px;
-  background: linear-gradient(90deg, #059669, transparent);
+  inset: -1px;
+  background: linear-gradient(135deg, #7C3AED, #6366F1, #14B8A6);
+  border-radius: 1.35rem;
+  z-index: -1;
 }
 
-.step-card:last-child::before {
-  display: none;
+.pricing-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #7C3AED, #6366F1, #14B8A6);
+  border-radius: 1.35rem;
+  z-index: -2;
+  filter: blur(20px);
+  opacity: 0.4;
 }
 
-/* Mobile menu animation */
-.mobile-menu-enter {
-  transform: translateX(100%);
+/* WhatsApp gradient section */
+.whatsapp-gradient {
+  background: linear-gradient(135deg, #059669 0%, #14B8A6 50%, #06B6D4 100%);
+  border-radius: 1.5rem;
 }
 
-.mobile-menu-enter-active {
-  transform: translateX(0);
-  transition: transform 300ms ease-out;
+/* Final CTA gradient */
+.cta-gradient {
+  background: 
+    linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(99, 102, 241, 0.9)),
+    radial-gradient(ellipse at 30% 50%, rgba(124, 58, 237, 0.3), transparent),
+    #0B0F1E;
 }
 
-.mobile-menu-exit {
-  transform: translateX(0);
-}
-
-.mobile-menu-exit-active {
-  transform: translateX(100%);
-  transition: transform 300ms ease-in;
-}
-
-/* Stats counter animation */
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.stat-item {
-  animation: countUp 0.6s ease-out forwards;
-}
-
-/* Logo grayscale filter */
-.logo-grayscale {
-  filter: grayscale(100%);
-  opacity: 0.6;
+/* Testimonial card */
+.testimonial-dark {
+  background: #111631;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 1.25rem;
   transition: all 0.3s ease;
 }
 
-.logo-grayscale:hover {
-  filter: grayscale(0%);
-  opacity: 1;
+.testimonial-dark:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Bento feature items */
+.bento-dark {
+  background: #111631;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-dark:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Step number badge */
+.step-number {
+  background: linear-gradient(135deg, #7C3AED, #6366F1);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* Purple button */
+.btn-purple {
+  background: linear-gradient(135deg, #7C3AED, #6366F1);
+  transition: all 0.3s ease;
+}
+
+.btn-purple:hover {
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Outline button dark */
+.btn-outline-dark {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-outline-dark:hover {
+  border-color: #7C3AED;
+  background: rgba(124, 58, 237, 0.1);
+}
+
+/* Logo marquee item */
+.logo-item {
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.logo-item:hover {
+  opacity: 0.8;
+}
+
+/* Divider line */
+.divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.2), transparent);
+}
+
+/* Floating orbs decoration */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.orb-purple {
+  background: rgba(124, 58, 237, 0.15);
+}
+
+.orb-teal {
+  background: rgba(20, 184, 166, 0.1);
+}
+
+.orb-indigo {
+  background: rgba(99, 102, 241, 0.1);
 }

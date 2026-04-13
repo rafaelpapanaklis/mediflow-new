@@ -5,16 +5,21 @@
 @tailwind utilities;
 
 :root {
-  --primary: #059669;
-  --primary-hover: #047857;
-  --secondary: #0F172A;
-  --secondary-hover: #1E293B;
-  --accent: #06B6D4;
-  --background-base: #FFFFFF;
-  --background-alt: #ECFDF5;
-  --border: rgba(15, 23, 42, 0.1);
-  --text-main: #0F172A;
-  --text-muted: #475569;
+  --bg-base: #0B0F1E;
+  --bg-card: #111631;
+  --bg-card-hover: #161C3D;
+  --bg-surface: #0E1229;
+  --border-subtle: rgba(99, 102, 241, 0.15);
+  --border-card: rgba(99, 102, 241, 0.1);
+  --purple: #7C3AED;
+  --purple-light: #A78BFA;
+  --purple-dark: #6D28D9;
+  --indigo: #6366F1;
+  --teal: #14B8A6;
+  --emerald: #10B981;
+  --text-primary: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
 }
 
 body {
@@ -22,78 +27,108 @@ body {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: var(--background-base);
-  color: var(--text-main);
+  background: var(--bg-base);
+  color: var(--text-primary);
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Outfit', sans-serif;
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0B0F1E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
+  background: #2D3259;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #7C3AED;
 }
 
-/* Marquee styles */
-.marquee-container {
-  overflow: hidden;
+/* Gradient text - purple */
+.gradient-text-purple {
+  background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 50%, #C4B5FD 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Animation utilities */
+/* Gradient text - teal */
+.gradient-text-teal {
+  background: linear-gradient(135deg, #14B8A6 0%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect dark */
+.glass-dark {
+  backdrop-filter: blur(16px);
+  background: rgba(17, 22, 49, 0.8);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow effects */
+.glow-purple {
+  box-shadow: 0 0 60px rgba(124, 58, 237, 0.15), 0 0 120px rgba(124, 58, 237, 0.05);
+}
+
+.glow-teal {
+  box-shadow: 0 0 60px rgba(20, 184, 166, 0.15), 0 0 120px rgba(20, 184, 166, 0.05);
+}
+
+/* Animated gradient border */
+@keyframes gradient-rotate {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+/* Keyframes */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(5, 150, 105, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(5, 150, 105, 0.5); }
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
 }
 
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glass effect */
-.glass {
-  backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  backdrop-filter: blur(24px);
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid rgba(100, 116, 139, 0.2);
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
 }
